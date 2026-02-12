@@ -1,0 +1,173 @@
+:root {
+  /* Primary */
+
+  --clr-grayish-blue: hsl(237, 18%, 59%);
+  --clr-soft-red: hsl(345, 95%, 68%);
+
+  /* Neutral */
+
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-dark-desaturated-blue-800: hsl(236, 21%, 26%);
+  --clr-dark-desaturated-blue-400: hsl(235, 14%, 35%);
+  --clr-very-dark-blue-400: hsl(235, 16%, 14%);
+  --clr-very-dark-blue-800: hsl(234, 17%, 12%);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-size: 0.875rem;
+  font-family: "Red Hat Text", sans-serif;
+  color: var(--clr-white);
+  background: url("../public/images/bg-stars.svg");
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.timer-container {
+  text-align: center;
+  padding: 100px 20px 50px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 650px;
+  align-self: center;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  margin: 50px 0;
+}
+
+li {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.flip-card {
+  color: var(--clr-soft-red);
+  font-weight: 700;
+  position: relative;
+  background-image: linear-gradient(
+    var(--clr-dark-desaturated-blue-800) 50%,
+    var(--clr-dark-desaturated-blue-400) 50%
+  );
+  padding: 5px;
+  font-size: 1.5rem;
+  overflow: hidden;
+  opacity: 90%;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipping {
+  animation: flip 0.3s ease-in-out;
+}
+
+@keyframes flip {
+  0% {
+    transform: rotateX(0deg) scale(1);
+  }
+  50% {
+    transform: rotateX(90deg) scale(0.95);
+  }
+  100% {
+    transform: rotateX(0deg) scale(1);
+  }
+}
+
+.flip-card::before {
+  content: "";
+  position: absolute;
+  background-color: var(--clr-very-dark-blue-400);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+.flip-card::after {
+  content: "";
+  position: absolute;
+  background-color: var(--clr-very-dark-blue-800);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+li > p {
+  margin-top: 10px;
+  text-transform: uppercase;
+  color: var(--clr-grayish-blue);
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  background-image: url("../public/images/pattern-hills.svg");
+  background-size: cover;
+  background-position-x: -150px;
+  background-repeat: no-repeat;
+  width: 100%;
+  min-height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 30px;
+}
+.socials svg {
+  cursor: pointer;
+}
+.socials svg path {
+  fill: var(--clr-grayish-blue);
+}
+
+.socials svg:hover path {
+  fill: var(--clr-soft-red);
+  cursor: pointer;
+}
+
+@media screen and (min-width: 625px) {
+  main {
+    padding-top: 60px;
+  }
+  .footer {
+    background-position-x: 0px;
+  }
+}
